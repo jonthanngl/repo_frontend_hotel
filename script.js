@@ -1,4 +1,4 @@
-const API_BASE_URL = 'https://testpemweb.vercel.app/';
+const API_BASE_URL = 'https://repo-frontend-hotel.vercel.app';
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -616,4 +616,5 @@ document.addEventListener("DOMContentLoaded", function () {
         if(cancelEdit) cancelEdit.addEventListener("click", () => document.getElementById('edit-room-modal').classList.add('hidden'));
     }
   }
+
 });
