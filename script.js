@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
       };
 
       try {
-        const res = await fetch(`${API_BASE_URL}/auth/register`, {
+        const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", function () {
       };
 
       try {
-        const res = await fetch(`${API_BASE_URL}/auth/login`, {
+        const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -259,7 +259,7 @@ document.addEventListener("DOMContentLoaded", function () {
       btn.disabled = true; btn.textContent = "Memproses...";
 
       try {
-        const res = await fetch(`${API_BASE_URL}/bookings`, {
+        const res = await fetch(`${API_BASE_URL}/api/bookings`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
           body: JSON.stringify({
@@ -367,7 +367,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!token) return window.location.href = "login.html";
 
       try {
-        const res = await fetch(`${API_BASE_URL}/bookings/my`, { headers: { 'Authorization': `Bearer ${token}` } });
+        const res = await fetch(`${API_BASE_URL}/api/bookings/my`, { headers: { 'Authorization': `Bearer ${token}` } });
         const json = await res.json();
         if (json.success) {
           bookingHistoryBody.innerHTML = "";
@@ -414,7 +414,7 @@ document.addEventListener("DOMContentLoaded", function () {
         tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4">Loading...</td></tr>';
         
         try {
-            const res = await fetch(`${API_BASE_URL}/admin/bookings`, { headers: { 'Authorization': `Bearer ${token}` } });
+            const res = await fetch(`${API_BASE_URL}/api/admin/bookings`, { headers: { 'Authorization': `Bearer ${token}` } });
             const json = await res.json();
             if(json.success) {
                 const bookings = json.data;
@@ -462,7 +462,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Update Status Booking
     window.updateStatus = async (id, status) => {
         if(!confirm(`Ubah status ke ${status}?`)) return;
-        await fetch(`${API_BASE_URL}/admin/bookings/${id}`, {
+        await fetch(`${API_BASE_URL}/api/admin/bookings/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
             body: JSON.stringify({ status })
@@ -496,7 +496,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if(!tbody) return;
         
         try {
-            const res = await fetch(`${API_BASE_URL}/rooms`);
+            const res = await fetch(`${API_BASE_URL}/api/rooms`);
             const json = await res.json();
             if(json.success) {
                 tbody.innerHTML = "";
@@ -525,7 +525,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     window.deleteRoom = async (id) => {
         if(!confirm("Hapus kamar ini permanen?")) return;
-        const res = await fetch(`${API_BASE_URL}/rooms/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
+        const res = await fetch(`${API_BASE_URL}/api/rooms/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
         const json = await res.json();
         if(json.success) { alert("✅ Terhapus"); loadAdminRooms(); }
         else { alert("❌ Gagal: " + json.message); }
@@ -554,7 +554,8 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             try {
-                const res = await fetch(`${API_BASE_URL}/rooms`, {
+                const res = await fetch(`${API_BASE_URL}api
+                /rooms`, {
                     method: 'POST',
                     body: formData 
                 });
@@ -601,7 +602,7 @@ document.addEventListener("DOMContentLoaded", function () {
             btn.innerText = "Menyimpan..."; btn.disabled = true;
 
             try {
-                await fetch(`${API_BASE_URL}/rooms/${id}`, {
+                await fetch(`${API_BASE_URL}/api/rooms/${id}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
                     body: JSON.stringify(body)
@@ -619,4 +620,5 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
+
 
