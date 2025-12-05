@@ -1,4 +1,4 @@
-const API_BASE_URL = 'https://repo-frontend-hotel.vercel.app';
+const API_BASE_URL = '';
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -620,5 +620,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
+
 
 
