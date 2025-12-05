@@ -293,7 +293,8 @@ document.addEventListener("DOMContentLoaded", function () {
   if (roomsContainer) {
     (async () => {
       try {
-        const res = await fetch(`${API_BASE_URL}/rooms`);
+        // script.js (Perbaikan)
+        const res = await fetch(`${API_BASE_URL}/api/rooms`); // <--- Ditambah "/api"
         const json = await res.json();
         if (json.success) {
           roomsContainer.innerHTML = "";
@@ -618,3 +619,4 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
+
